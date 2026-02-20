@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM - Diseñamos Glamour | Moda Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-oscuro: #1a1f2e;
+            --azul-medio: #2d3748;
+            --azul-claro: #4a5568;
+            --turquesa: #38b2ac;
+            --turquesa-oscuro: #319795;
+            --turquesa-claro: #81e6d9;
+            --blanco: #ffffff;
+            --gris-claro: #e2e8f0;
+            --gris-texto: #a0aec0;
+            --transicion: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transicion);
+            background: rgba(26, 31, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--azul-claro);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            transition: var(--transicion);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            position: relative;
+            transition: var(--transicion);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--turquesa);
+            transition: var(--transicion);
+        }
+
+        .nav-links a:hover {
+            color: var(--turquesa);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--blanco);
+            transition: var(--transicion);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 5% 0;
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 50%, var(--azul-claro) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, var(--turquesa) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--blanco);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-style: italic;
+            color: var(--turquesa);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--gris-texto);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2.5rem;
+            background: var(--turquesa);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: var(--transicion);
+            box-shadow: 0 4px 15px rgba(56, 178, 172, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--turquesa-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(56, 178, 172, 0.4);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-claro) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--turquesa);
+        }
+
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Carousel Section */
+        .carousel-section {
+            padding: 6rem 5%;
+            background: var(--azul-oscuro);
+        }
+
+        .carousel-section:nth-child(even) {
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-oscuro) 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--blanco);
+        }
+
+        .section-header p {
+            color: var(--gris-texto);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--turquesa);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 2rem;
+        }
+
+        .carousel-item {
+            min-width: calc(33.333% - 1.33rem);
+            background: var(--azul-medio);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .carousel-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(56, 178, 172, 0.2);
+        }
+
+        .carousel-item-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-medio) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-item-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(56, 178, 172, 0.1));
+        }
+
+        .carousel-item-content {
+            padding: 1.5rem;
+        }
+
+        .carousel-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--blanco);
+        }
+
+        .carousel-item p {
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            margin-bottom: 1rem;
+        }
+
+        .carousel-item .price {
+            font-size: 1.1rem;
+            color: var(--turquesa);
+            font-weight: 600;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--azul-medio);
+            border: 2px solid var(--turquesa);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--turquesa);
+            transition: var(--transicion);
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .carousel-btn:hover {
+            background: var(--turquesa);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev {
+            left: -25px;
+        }
+
+        .carousel-btn.next {
+            right: -25px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--azul-claro);
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .carousel-dot.active {
+            background: var(--turquesa);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--azul-medio) 0%, var(--azul-oscuro) 100%);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            aspect-ratio: 3/4;
+            border: 5px solid var(--turquesa);
+            box-shadow: 0 20px 60px rgba(56, 178, 172, 0.2);
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-medio) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 60px rgba(56, 178, 172, 0.2);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--blanco);
+        }
+
+        .about-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--blanco);
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid var(--turquesa);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-text {
+            color: var(--gris-texto);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--turquesa);
+            font-style: italic;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 6rem 5%;
+            background: var(--azul-oscuro);
+        }
+
+        .process-steps {
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--azul-claro) 0%, var(--turquesa) 50%, var(--azul-claro) 100%);
+            border-radius: 2px;
+        }
+
+        .process-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--azul-medio);
+            border: 3px solid var(--turquesa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transicion);
+            box-shadow: 0 5px 20px rgba(56, 178, 172, 0.2);
+        }
+
+        .process-step:hover .step-icon {
+            background: var(--turquesa);
+            transform: scale(1.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: 35%;
+            width: 30px;
+            height: 30px;
+            background: var(--turquesa-oscuro);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--blanco);
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            padding: 0 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f1419;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo img {
+            height: 80px;
+            filter: brightness(-1) invert(1);
+            border-radius: 115px;
+        }
+
+        .footer h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .footer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2.5rem;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            transition: var(--transicion);
+        }
+
+        .footer-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+
+        .footer-social a:hover {
+            background: var(--turquesa);
+            border-color: var(--turquesa);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            color: var(--gris-texto);
+            font-size: 0.85rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transicion);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 80%;
+            }
+
+            .carousel-item {
+                min-width: calc(50% - 1rem);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--azul-oscuro);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .carousel-btn.prev {
+                left: 10px;
+            }
+
+            .carousel-btn.next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .carousel-item {
+                min-width: 100%;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="src/icon_ana.png" alt="AM - Diseñamos Glamour">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#blusas">Blusas</a></li>
+            <li><a href="#faldas">Faldas</a></li>
+            <li><a href="#franelas">Franelas</a></li>
+            <li><a href="#ropa-interior">Ropa Interior</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Diseñamos <span>Glamour</span></h1>
+            <p class="hero-subtitle">Prendas únicas tejidas a mano con amor y dedicación. Blusas, faldas, franelas y ropa interior artesanal diseñadas exclusivamente para ti.</p>
+            <a href="#contacto" class="btn-primary">
+                <i class="fas fa-calendar-alt"></i>
+                Agenda tu Consulta
+            </a>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-placeholder">👗</div>
+        </div>
+    </section>
+
+    <!-- Blusas Carousel -->
+    <section class="carousel-section" id="blusas">
+        <div class="section-header">
+            <h2>Blusas Artesanales</h2>
+            <div class="divider"></div>
+            <p>Elegancia y comodidad en cada puntada</p>
+        </div>
+        <div class="carousel-container" id="carousel-blusas">
+            <div class="carousel-wrapper">
+                <div class="carousel-item">
+                    <div class="carousel-item-image">👚</div>
+                    <div class="carousel-item-content">
+                        <h3>Blusa Tejida Floral</h3>
+                        <p>Algodón orgánico con detalles florales</p>
+                        <span class="price">Desde $45.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">👕</div>
+                    <div class="carousel-item-content">
+                        <h3>Blusa Elegance</h3>
+                        <p>Seda natural con acabados premium</p>
+                        <span class="price">Desde $55.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🧶</div>
+                    <div class="carousel-item-content">
+                        <h3>Blusa Casual</h3>
+                        <p>Tejido a mano, perfecta para el día</p>
+                        <span class="price">Desde $35.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">👔</div>
+                    <div class="carousel-item-content">
+                        <h3>Blusa Executive</h3>
+                        <p>Diseño formal para ocasiones especiales</p>
+                        <span class="price">Desde $60.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🎀</div>
+                    <div class="carousel-item-content">
+                        <h3>Blusa Romántica</h3>
+                        <p>Encajes y detalles delicados</p>
+                        <span class="price">Desde $50.00</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="moveCarousel('blusas', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next" onclick="moveCarousel('blusas', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="dots-blusas"></div>
+        </div>
+    </section>
+
+    <!-- Faldas Carousel -->
+    <section class="carousel-section" id="faldas">
+        <div class="section-header">
+            <h2>Faldas Exclusivas</h2>
+            <div class="divider"></div>
+            <p>Estilo y movimiento en cada diseño</p>
+        </div>
+        <div class="carousel-container" id="carousel-faldas">
+            <div class="carousel-wrapper">
+                <div class="carousel-item">
+                    <div class="carousel-item-image">👗</div>
+                    <div class="carousel-item-content">
+                        <h3>Falda Larga Bohemia</h3>
+                        <p>Tejido fluido y elegante</p>
+                        <span class="price">Desde $65.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🌸</div>
+                    <div class="carousel-item-content">
+                        <h3>Falda Midi Primavera</h3>
+                        <p>Colores pastel y texturas suaves</p>
+                        <span class="price">Desde $55.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">
+                        <img src="src/avatar_ana.jpeg" alt="oka">
+                    </div>
+                    <div class="carousel-item-content">
+                        <h3>Falda Corta Casual</h3>
+                        <p>Perfecta para el verano</p>
+                        <span class="price">Desde $40.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">💃</div>
+                    <div class="carousel-item-content">
+                        <h3>Falda Plisada Elegance</h3>
+                        <p>Diseño sofisticado para eventos</p>
+                        <span class="price">Desde $70.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🌺</div>
+                    <div class="carousel-item-content">
+                        <h3>Falda Lápiz Clásica</h3>
+                        <p>Corte entallado, tela premium</p>
+                        <span class="price">Desde $60.00</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="moveCarousel('faldas', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next" onclick="moveCarousel('faldas', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="dots-faldas"></div>
+        </div>
+    </section>
+
+    <!-- Franelas Carousel -->
+    <section class="carousel-section" id="franelas">
+        <div class="section-header">
+            <h2>Franelas Tejidas</h2>
+            <div class="divider"></div>
+            <p>Calidez y estilo en cada prenda</p>
+        </div>
+        <div class="carousel-container" id="carousel-franelas">
+            <div class="carousel-wrapper">
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🧥</div>
+                    <div class="carousel-item-content">
+                        <h3>Franela Oversized</h3>
+                        <p>Tejido grueso y acogedor</p>
+                        <span class="price">Desde $50.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🧣</div>
+                    <div class="carousel-item-content">
+                        <h3>Franela Clásica</h3>
+                        <p>Diseño tradicional, colores vibrantes</p>
+                        <span class="price">Desde $45.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🧤</div>
+                    <div class="carousel-item-content">
+                        <h3>Franela Moderna</h3>
+                        <p>Cortes contemporáneos</p>
+                        <span class="price">Desde $55.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🧶</div>
+                    <div class="carousel-item-content">
+                        <h3>Franela Artesanal</h3>
+                        <p>100% hecha a mano</p>
+                        <span class="price">Desde $60.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🎨</div>
+                    <div class="carousel-item-content">
+                        <h3>Franela Personalizada</h3>
+                        <p>Diseños a tu gusto</p>
+                        <span class="price">Desde $65.00</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="moveCarousel('franelas', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next" onclick="moveCarousel('franelas', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="dots-franelas"></div>
+        </div>
+    </section>
+
+    <!-- Ropa Interior Carousel -->
+    <section class="carousel-section" id="ropa-interior">
+        <div class="section-header">
+            <h2>Ropa Interior Artesanal</h2>
+            <div class="divider"></div>
+            <p>Comodidad y elegancia íntima</p>
+        </div>
+        <div class="carousel-container" id="carousel-ropa-interior">
+            <div class="carousel-wrapper">
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🎀</div>
+                    <div class="carousel-item-content">
+                        <h3>Conjunto Elegance</h3>
+                        <p>Encaje y algodón suave</p>
+                        <span class="price">Desde $35.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">💕</div>
+                    <div class="carousel-item-content">
+                        <h3>Set Romántico</h3>
+                        <p>Detalles delicados y femeninos</p>
+                        <span class="price">Desde $40.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🌸</div>
+                    <div class="carousel-item-content">
+                        <h3>Conjunto Casual</h3>
+                        <p>Para el día a día, máxima comodidad</p>
+                        <span class="price">Desde $30.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">✨</div>
+                    <div class="carousel-item-content">
+                        <h3>Set Premium</h3>
+                        <p>Seda y encaje de alta calidad</p>
+                        <span class="price">Desde $50.00</span>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="carousel-item-image">🦋</div>
+                    <div class="carousel-item-content">
+                        <h3>Conjunto Especial</h3>
+                        <p>Para ocasiones únicas</p>
+                        <span class="price">Desde $45.00</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" onclick="moveCarousel('ropa-interior', -1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next" onclick="moveCarousel('ropa-interior', 1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-dots" id="dots-ropa-interior"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre-mi">
+        <div class="about-container">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    <img src="src/avatar_ana.jpeg" alt="Ana - Diseñadora de AM">
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Historia y Filosofía</h2>
+                <p class="about-quote">"Cada prenda es una obra de arte tejida con amor y dedicación"</p>
+                <p class="about-text">
+                    En AM - Diseñamos Glamour, nos especializamos en crear prendas únicas tejidas completamente a mano. Con años de experiencia en el arte del tejido, cada blusa, falda, franela y prenda de ropa interior es elaborada con dedicación y atención al detalle.
+                </p>
+                <p class="about-text">
+                    Creemos en la moda sostenible y en el valor de lo artesanal. Utilizamos materiales de alta calidad y técnicas tradicionales para crear piezas que no solo son hermosas, sino también duraderas y cómodas.
+                </p>
+                <p class="about-signature">— AM Diseñamos Glamour</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="section-header">
+            <h2>Nuestro Proceso Artesanal</h2>
+            <div class="divider"></div>
+            <p>De la inspiración a tu guardarropa</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-icon">💬</div>
+                <h3>Consulta</h3>
+                <p>Conversamos sobre tu estilo y necesidades</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-icon">🎨</div>
+                <h3>Diseño</h3>
+                <p>Creamos el patrón perfecto para ti</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-icon">🧶</div>
+                <h3>Tejido</h3>
+                <p>Cada puntada hecha a mano con amor</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-icon">✨</div>
+                <h3>Entrega</h3>
+                <p>Tu prenda única lista para lucir</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="src/icon_ana.png" alt="AM - Diseñamos Glamour">
+            </div>
+            <h3>¿Lista para lucir tu estilo único?</h3>
+            <a href="https://wa.me/3044681884?text=Hola AM Diseñamos Glamour, me gustaría consultar sobre..." class="footer-cta" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Escríbenos por WhatsApp
+            </a>
+            <div class="footer-info">
+                <div class="footer-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>La Paz Cesar</span>
+                </div>
+                <div class="footer-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>anamarmar249@gmail.com</span>
+                </div>
+                <div class="footer-info-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+57 3044681884</span>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/anamarmar_am?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AM - Diseñamos Glamour. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/3044681884?text=Hola AM Diseñamos Glamour, me gustaría consultar sobre..." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Carousel functionality
+        const carousels = {
+            'blusas': { current: 0, items: 5 },
+            'faldas': { current: 0, items: 5 },
+            'franelas': { current: 0, items: 5 },
+            'ropa-interior': { current: 0, items: 5 }
+        };
+
+        function initCarousels() {
+            Object.keys(carousels).forEach(id => {
+                const dotsContainer = document.getElementById(`dots-${id}`);
+                const carousel = carousels[id];
+
+                // Create dots
+                for (let i = 0; i < carousel.items; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToSlide(id, i);
+                    dotsContainer.appendChild(dot);
+                }
+
+                updateCarousel(id);
+            });
+        }
+
+        function moveCarousel(id, direction) {
+            const carousel = carousels[id];
+            const itemsPerView = window.innerWidth <= 600 ? 1 : window.innerWidth <= 968 ? 2 : 3;
+            const maxSlide = carousel.items - itemsPerView;
+
+            carousel.current += direction;
+
+            if (carousel.current < 0) carousel.current = maxSlide;
+            if (carousel.current > maxSlide) carousel.current = 0;
+
+            updateCarousel(id);
+        }
+
+        function goToSlide(id, index) {
+            carousels[id].current = index;
+            updateCarousel(id);
+        }
+
+        function updateCarousel(id) {
+            const wrapper = document.querySelector(`#carousel-${id} .carousel-wrapper`);
+            const itemWidth = wrapper.children[0].offsetWidth + 32; // including gap
+            wrapper.style.transform = `translateX(-${carousels[id].current * itemWidth}px)`;
+
+            // Update dots
+            const dots = document.querySelectorAll(`#dots-${id} .carousel-dot`);
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === carousels[id].current);
+            });
+        }
+
+        // Auto-play carousels
+        function autoPlayCarousels() {
+            Object.keys(carousels).forEach((id, index) => {
+                setInterval(() => {
+                    moveCarousel(id, 1);
+                }, 5000 + (index * 1000)); // Different timing for each carousel
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.carousel-item, .process-step, .about-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCarousels();
+            autoPlayCarousels();
+        });
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            Object.keys(carousels).forEach(id => updateCarousel(id));
+        });
+    </script>
+</body>
+</html>
